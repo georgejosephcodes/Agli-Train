@@ -67,13 +67,16 @@ The page says all of this in words too, in English or Hindi. The 3D code loads s
 
 ## AWS
 
+```mermaid
+flowchart LR
+    Page["Amplify page"] --> GW["API Gateway"] --> API["API Lambda"] <--> DB[("DynamoDB")]
+    EV["EventBridge Scheduler<br/>every minute"] --> W["Watcher Lambda"] <--> DB
+    W --> SNS["SNS email"]
+    History["Run history"] --> API
+    RailCore["RailCore live reports"] --> W
 ```
-EventBridge Scheduler (1 min) -> Watcher Lambda -> DynamoDB
-                                        |-> SNS email, once per alert
-                                        |<- RailCore API, live reports
-Amplify (page) -> API Gateway -> API Lambda -> DynamoDB
-                                     |<- Run history of any train
-```
+
+[ARCHITECTURE.md](ARCHITECTURE.md) explains every service, the alert decision and the database.
 
 DynamoDB uses a conditional write to let one watcher claim each alert before publishing it to SNS. Publish failures can be retried. If the watcher stops during publishing, the alert can stay pending.
 
