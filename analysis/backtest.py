@@ -1,8 +1,9 @@
 """Does the chance rule beat a fixed-margin rule? Tune on winter 2023-24, test once on 2024-25.
 
-Run: python3 analysis/backtest.py
+Run: python3 analysis/backtest.py   (also writes the results the page shows)
 Assumes train B leaves on time and a 15 minute change.
 """
+import json
 import pathlib
 import statistics
 import sys
@@ -41,12 +42,16 @@ def scores(night, past):
     return out
 
 
+def first_alert(ticks, column, threshold):
+    return next((t[0] for t in ticks if t[column] is not None and t[column] < threshold), None)
+
+
 def result(runs, column, threshold):
     caught, false, warning, misses = 0, 0, [], 0
     for night, ticks in runs:
         miss = night[HUB][0] + CHANGE > DEPART
         misses += miss
-        alert = next((t[0] for t in ticks if t[column] is not None and t[column] < threshold), None)
+        alert = first_alert(ticks, column, threshold)
         if alert is not None and miss:
             caught += 1
             warning.append(DEPART - alert)
@@ -78,6 +83,12 @@ def main():
         for name, column, threshold in picks:
             c, m, f, ok, w = result(runs, column, threshold)
             print(f"  {name:28} caught {c}/{m}  false alarms {f}/{ok}  median warning {w:.0f} min")
+    _, column, threshold = picks[1]  # the rule the app uses
+    page = {"departure": DEPART, "change": CHANGE, "learned": len(TRAIN), "warning": round(result(test, column, threshold)[4]),
+            "nights": [{"date": d, "arrived": n[HUB][0], "alert": first_alert(ticks, column, threshold)}
+                       for d, (n, ticks) in zip(TEST, test)],
+            "simple": [{"caught": c, "false": f} for c, _, f, _, _ in (result(test, *p[1:]) for p in (picks[0], picks[2]))]}
+    (ROOT / "frontend" / "src" / "lib" / "backtest.json").write_text(json.dumps(page, indent=1) + "\n")
 
 
 if __name__ == "__main__":

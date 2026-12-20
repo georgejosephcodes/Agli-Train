@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import backtest from "./backtest.json";
 import { hindi } from "./i18n";
 import { binned, clock } from "./time";
 import { summary, winters } from "./winters";
@@ -39,6 +40,13 @@ describe("winters", () => {
   it("keeps the record when there is an estimate too", () => expect(all[1].nights[1]).toMatchObject({ at: 1300, guessed: false }));
   it("shows every day, leap day included", () => expect(all[1].months.map(m => m.days.length)).toEqual([31, 31, 29]));
   it("counts recorded nights in the summary", () => expect(summary([["2023-12-31", 1400], ["2024-01-01", 1300]], 1390)).toMatchObject({ late: 1, worst: { name: "December" }, latest: ["2023-12-31", 1400] }));
+});
+
+describe("backtest", () => {
+  it("matches the results in the README", () => {
+    const miss = backtest.nights.filter(n => n.arrived + backtest.change > backtest.departure), fine = backtest.nights.filter(n => !miss.includes(n));
+    expect([miss.filter(n => n.alert).length, miss.length, fine.filter(n => n.alert).length, fine.length]).toEqual([8, 9, 1, 79]);
+  });
 });
 
 describe("hindi", () => {

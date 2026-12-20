@@ -1,0 +1,458 @@
+{
+ "departure": 1405,
+ "change": 15,
+ "learned": 90,
+ "warning": 218,
+ "nights": [
+  {
+   "date": "2024-12-01",
+   "arrived": 1343,
+   "alert": null
+  },
+  {
+   "date": "2024-12-02",
+   "arrived": 1334,
+   "alert": null
+  },
+  {
+   "date": "2024-12-04",
+   "arrived": 1381,
+   "alert": null
+  },
+  {
+   "date": "2024-12-05",
+   "arrived": 1335,
+   "alert": null
+  },
+  {
+   "date": "2024-12-06",
+   "arrived": 1340,
+   "alert": null
+  },
+  {
+   "date": "2024-12-07",
+   "arrived": 1336,
+   "alert": null
+  },
+  {
+   "date": "2024-12-08",
+   "arrived": 1335,
+   "alert": null
+  },
+  {
+   "date": "2024-12-09",
+   "arrived": 1339,
+   "alert": null
+  },
+  {
+   "date": "2024-12-10",
+   "arrived": 1353,
+   "alert": null
+  },
+  {
+   "date": "2024-12-11",
+   "arrived": 1346,
+   "alert": null
+  },
+  {
+   "date": "2024-12-13",
+   "arrived": 1333,
+   "alert": null
+  },
+  {
+   "date": "2024-12-14",
+   "arrived": 1342,
+   "alert": null
+  },
+  {
+   "date": "2024-12-15",
+   "arrived": 1328,
+   "alert": null
+  },
+  {
+   "date": "2024-12-16",
+   "arrived": 1338,
+   "alert": null
+  },
+  {
+   "date": "2024-12-17",
+   "arrived": 1332,
+   "alert": null
+  },
+  {
+   "date": "2024-12-18",
+   "arrived": 1343,
+   "alert": null
+  },
+  {
+   "date": "2024-12-19",
+   "arrived": 1339,
+   "alert": null
+  },
+  {
+   "date": "2024-12-20",
+   "arrived": 1359,
+   "alert": null
+  },
+  {
+   "date": "2024-12-21",
+   "arrived": 1375,
+   "alert": null
+  },
+  {
+   "date": "2024-12-22",
+   "arrived": 1355,
+   "alert": null
+  },
+  {
+   "date": "2024-12-23",
+   "arrived": 1399,
+   "alert": null
+  },
+  {
+   "date": "2024-12-24",
+   "arrived": 1356,
+   "alert": null
+  },
+  {
+   "date": "2024-12-25",
+   "arrived": 1386,
+   "alert": null
+  },
+  {
+   "date": "2024-12-26",
+   "arrived": 1357,
+   "alert": null
+  },
+  {
+   "date": "2024-12-27",
+   "arrived": 1361,
+   "alert": null
+  },
+  {
+   "date": "2024-12-28",
+   "arrived": 1361,
+   "alert": null
+  },
+  {
+   "date": "2024-12-29",
+   "arrived": 1336,
+   "alert": null
+  },
+  {
+   "date": "2024-12-30",
+   "arrived": 1349,
+   "alert": null
+  },
+  {
+   "date": "2024-12-31",
+   "arrived": 1352,
+   "alert": null
+  },
+  {
+   "date": "2025-01-01",
+   "arrived": 1342,
+   "alert": null
+  },
+  {
+   "date": "2025-01-02",
+   "arrived": 1342,
+   "alert": null
+  },
+  {
+   "date": "2025-01-03",
+   "arrived": 1638,
+   "alert": 1102
+  },
+  {
+   "date": "2025-01-04",
+   "arrived": 1885,
+   "alert": 1268
+  },
+  {
+   "date": "2025-01-05",
+   "arrived": 1629,
+   "alert": 1266
+  },
+  {
+   "date": "2025-01-06",
+   "arrived": 1635,
+   "alert": 1291
+  },
+  {
+   "date": "2025-01-07",
+   "arrived": 1342,
+   "alert": null
+  },
+  {
+   "date": "2025-01-08",
+   "arrived": 1331,
+   "alert": null
+  },
+  {
+   "date": "2025-01-09",
+   "arrived": 1370,
+   "alert": null
+  },
+  {
+   "date": "2025-01-10",
+   "arrived": 1717,
+   "alert": 1158
+  },
+  {
+   "date": "2025-01-11",
+   "arrived": 1546,
+   "alert": 1217
+  },
+  {
+   "date": "2025-01-12",
+   "arrived": 1349,
+   "alert": null
+  },
+  {
+   "date": "2025-01-13",
+   "arrived": 1336,
+   "alert": null
+  },
+  {
+   "date": "2025-01-14",
+   "arrived": 1570,
+   "alert": 1092
+  },
+  {
+   "date": "2025-01-15",
+   "arrived": 1402,
+   "alert": 1100
+  },
+  {
+   "date": "2025-01-16",
+   "arrived": 1322,
+   "alert": null
+  },
+  {
+   "date": "2025-01-17",
+   "arrived": 1341,
+   "alert": null
+  },
+  {
+   "date": "2025-01-18",
+   "arrived": 1386,
+   "alert": 1075
+  },
+  {
+   "date": "2025-01-19",
+   "arrived": 1347,
+   "alert": null
+  },
+  {
+   "date": "2025-01-20",
+   "arrived": 1377,
+   "alert": null
+  },
+  {
+   "date": "2025-01-21",
+   "arrived": 1351,
+   "alert": null
+  },
+  {
+   "date": "2025-01-22",
+   "arrived": 1357,
+   "alert": null
+  },
+  {
+   "date": "2025-01-23",
+   "arrived": 1345,
+   "alert": null
+  },
+  {
+   "date": "2025-01-24",
+   "arrived": 1340,
+   "alert": null
+  },
+  {
+   "date": "2025-01-25",
+   "arrived": 1329,
+   "alert": null
+  },
+  {
+   "date": "2025-01-26",
+   "arrived": 1354,
+   "alert": null
+  },
+  {
+   "date": "2025-01-27",
+   "arrived": 1338,
+   "alert": null
+  },
+  {
+   "date": "2025-01-28",
+   "arrived": 1351,
+   "alert": null
+  },
+  {
+   "date": "2025-01-29",
+   "arrived": 1334,
+   "alert": null
+  },
+  {
+   "date": "2025-01-30",
+   "arrived": 1341,
+   "alert": null
+  },
+  {
+   "date": "2025-01-31",
+   "arrived": 1332,
+   "alert": null
+  },
+  {
+   "date": "2025-02-01",
+   "arrived": 1336,
+   "alert": null
+  },
+  {
+   "date": "2025-02-02",
+   "arrived": 1338,
+   "alert": null
+  },
+  {
+   "date": "2025-02-03",
+   "arrived": 1336,
+   "alert": null
+  },
+  {
+   "date": "2025-02-04",
+   "arrived": 1340,
+   "alert": null
+  },
+  {
+   "date": "2025-02-05",
+   "arrived": 1338,
+   "alert": null
+  },
+  {
+   "date": "2025-02-06",
+   "arrived": 1342,
+   "alert": null
+  },
+  {
+   "date": "2025-02-07",
+   "arrived": 1341,
+   "alert": null
+  },
+  {
+   "date": "2025-02-08",
+   "arrived": 1343,
+   "alert": null
+  },
+  {
+   "date": "2025-02-09",
+   "arrived": 1347,
+   "alert": null
+  },
+  {
+   "date": "2025-02-10",
+   "arrived": 1336,
+   "alert": null
+  },
+  {
+   "date": "2025-02-11",
+   "arrived": 1337,
+   "alert": null
+  },
+  {
+   "date": "2025-02-12",
+   "arrived": 1337,
+   "alert": null
+  },
+  {
+   "date": "2025-02-13",
+   "arrived": 1377,
+   "alert": null
+  },
+  {
+   "date": "2025-02-14",
+   "arrived": 1352,
+   "alert": null
+  },
+  {
+   "date": "2025-02-15",
+   "arrived": 1336,
+   "alert": null
+  },
+  {
+   "date": "2025-02-16",
+   "arrived": 1365,
+   "alert": null
+  },
+  {
+   "date": "2025-02-17",
+   "arrived": 1349,
+   "alert": null
+  },
+  {
+   "date": "2025-02-18",
+   "arrived": 1365,
+   "alert": null
+  },
+  {
+   "date": "2025-02-19",
+   "arrived": 1356,
+   "alert": null
+  },
+  {
+   "date": "2025-02-20",
+   "arrived": 1365,
+   "alert": null
+  },
+  {
+   "date": "2025-02-21",
+   "arrived": 1351,
+   "alert": null
+  },
+  {
+   "date": "2025-02-22",
+   "arrived": 1358,
+   "alert": null
+  },
+  {
+   "date": "2025-02-23",
+   "arrived": 1343,
+   "alert": null
+  },
+  {
+   "date": "2025-02-24",
+   "arrived": 1350,
+   "alert": null
+  },
+  {
+   "date": "2025-02-25",
+   "arrived": 1347,
+   "alert": null
+  },
+  {
+   "date": "2025-02-26",
+   "arrived": 1346,
+   "alert": null
+  },
+  {
+   "date": "2025-02-27",
+   "arrived": 1353,
+   "alert": null
+  },
+  {
+   "date": "2025-02-28",
+   "arrived": 1349,
+   "alert": null
+  }
+ ],
+ "simple": [
+  {
+   "caught": 9,
+   "false": 20
+  },
+  {
+   "caught": 8,
+   "false": 3
+  }
+ ]
+}
