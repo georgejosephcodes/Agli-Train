@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { State, Trip } from "../lib/api";
+import { apiBase, type State, type Trip } from "../lib/api";
 import { open } from "../lib/awake";
 import { useText } from "../lib/i18n";
 import { binned, capital, clock, DAY, day, middle } from "../lib/time";
@@ -10,6 +10,11 @@ import { Board, Chance, Key, Minutes } from "./ui";
 
 const ICONS: Record<State, string> = { "On track": "✓", Tight: "!", "At risk": "×", Disrupted: "×", "Lost contact": "?", Departed: "–" };
 const SIGNALS: Partial<Record<State, Signal>> = { "On track": "go", Tight: "care", "At risk": "stop", Disrupted: "stop" };
+// The limits are CLEAR_FROM and RISK_BELOW in backend/core.py.
+const MEANING = [
+  ["On track", "Your chance is 80% or more."], ["Tight", "Your chance is from 25% to 79%. Keep a later train in mind."], ["At risk", "Your chance is below 25%. Plan for a later train."],
+  ["Lost contact", "Too few reports to give an honest number. We do not guess."],
+] as const;
 
 export function TripView({ id, initial, onYard, onGone }: { id: string; initial: Trip | null; onYard: (yard: YardState) => void; onGone: (text?: string) => void }) {
   const { t } = useText(), { trip, problem, refresh, stop } = useTrip(id, initial, onGone);
@@ -90,6 +95,10 @@ function Watching({ trip, stale, refresh, stop, onYard }: { trip: Trip; stale: b
         <section className="panel">
           <h2>{t("Alerts")}</h2>
           <ul className="alerts">{trip.alerts.length ? trip.alerts.map(a => <li key={a.at}>{t(`${clock(a.at)}: ${trip.second} at risk. ${a.emailed ? "Email sent." : "Shown here only, no email."}`)}</li>) : <li>{t("None so far.")}</li>}</ul>
+          {apiBase() && <p className="note">{t("AWS checks this trip every minute, also when you close this page.")} <a href="#aws" onClick={e => { e.preventDefault(); document.getElementById("aws")?.scrollIntoView(); }}>{t("See how")}</a></p>}
+          <details className="states" open><summary>{t("What each state means")}</summary>
+            <dl>{MEANING.map(([state, text]) => <div key={state}><dt>{t(state)}</dt><dd>{t(text)}</dd></div>)}</dl>
+          </details>
         </section>
       </div>
     </>

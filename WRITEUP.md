@@ -12,7 +12,18 @@ Agli Train answers that for any two trains with enough public records. Take 1200
 
 **Does it work?** We set the rule on winter 2023–24 for the 12003 and 20156 connection. We ran the winter 2024–25 evaluation twice. After the first run, we stopped sending alerts based on silence alone, reducing false alarms from 2 to 1. The final rule caught 8 of 9 missed connections with 1 false alarm in 79 other nights. A plain "under 10 minutes spare" rule caught all 9 with 20 false alarms. The same rule tuned to this route caught 8 of 9 with 3 false alarms.
 
-**AWS deployment.** The template schedules a Lambda function every minute through EventBridge Scheduler. The watcher reads trips from DynamoDB and claims each alert with a conditional write before publishing to SNS. The deployment script publishes the page to Amplify, where it talks to a second Lambda function through API Gateway.
+**Who it is for.** Anyone who changes trains in north India between December and February: students going home, families with luggage, older passengers who need more time between platforms. Before booking, it shows whether the change is realistic. On the way, it says when to plan for a later train.
+
+**Where AWS fits.** A warning is only useful if it arrives while the passenger is on the train, with the page closed. So the watching runs on AWS, and no server has to run all night.
+
+- **EventBridge Scheduler** wakes the watcher every minute.
+- **Lambda** runs two functions. The watcher judges every trip. The other one answers the page.
+- **DynamoDB** keeps trips, alerts, pair history and live reports. A conditional write claims each alert before it is sent, so a repeated run does not send it twice.
+- **SNS** sends the email to one confirmed address, for trips started with the alert code.
+- **API Gateway** takes requests from the page and limits their rate. **Amplify** hosts the page.
+- **AWS SAM**, an open-source tool, creates all of this from one file, `template.yaml`.
+
+The "On AWS" section of the page shows this as a map with two paths to follow. `ARCHITECTURE.md` has the details.
 
 **What we learned.** Our first count of missed nights was too high, because the data measured delay against an old timetable and listed some dates twice. Checking the clock times fixed it. Testing also showed that feeds often skip a station, so silence alone is not a good reason to alarm someone.
 

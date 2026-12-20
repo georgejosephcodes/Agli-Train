@@ -251,11 +251,33 @@ thead th { font-weight: 400; color: var(--ink-2); }
 a { color: var(--ink); text-underline-offset: 4px; }
 footer { position: relative; padding: clamp(56px, 7vw, 96px) var(--page-x); color: var(--ink-2); background: var(--panel); border-top: 1px solid var(--line); }
 footer h2 { margin-bottom: 8px; color: var(--ink); }
-footer ol { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; max-width: 1400px; margin: 36px 0 0; padding: 0; list-style: none; }
-footer li { position: relative; padding-top: 28px; }
-footer li::before { content: ""; position: absolute; top: 0; left: 0; z-index: 1; width: 12px; height: 12px; border-radius: 50%; background: var(--sign); }
-footer li:not(:last-child)::after { content: ""; position: absolute; top: 5px; left: 18px; right: -18px; height: 2px; background: repeating-linear-gradient(90deg, var(--field) 0 5px, transparent 5px 10px); }
-footer b { display: block; font-size: 19px; font-weight: 500; color: var(--ink); }
+footer > * { max-width: 1400px; }
+footer .intro { max-width: 60ch; font-size: 20px; }
+footer .seen { margin: 18px 0 32px; }
+footer .seen b { font-weight: 500; color: var(--ink); }
+.flows { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.flows [aria-pressed=true] { color: var(--on-sign); background: var(--ink); border-color: var(--ink); }
+.cloud { display: block; width: 100%; min-width: 900px; }
+.cloud rect { fill: var(--raised); stroke: var(--field); stroke-width: 1.5; }
+.cloud .region { fill: var(--bg); stroke: var(--line); }
+.cloud .outside rect { fill: var(--panel); stroke-dasharray: 5 5; }
+.cloud text { fill: var(--ink); font-size: 20px; font-weight: 600; }
+.cloud .job, .cloud .where { fill: var(--ink-2); font-size: 16px; font-weight: 400; }
+.cloud path { fill: none; stroke: var(--field); stroke-width: 2; }
+.cloud path.on { stroke: var(--sign); stroke-width: 3; stroke-dasharray: 8 6; animation: flow 1s linear infinite; }
+@keyframes flow { to { stroke-dashoffset: -14; } }
+.cloud .number circle { fill: var(--sign); }
+.cloud .number text { fill: var(--on-sign); font-size: 16px; }
+.cloud-key { margin: 16px 0 0; }
+.key .box { width: 16px; height: 12px; background: var(--raised); border: 1px solid var(--ink-2); }
+.key .box.out { background: none; border-style: dashed; }
+.key .path { width: 18px; height: 0; border-top: 3px dashed var(--sign); border-radius: 0; vertical-align: middle; }
+footer .steps { margin-bottom: 36px; }
+footer .steps h3 { color: var(--ink); }
+.states { margin-top: 20px; }
+.states dl { grid-template-columns: 1fr; gap: 12px; margin: 8px 0 0; border-bottom: 0; }
+.states dt { font-size: inherit; font-weight: 500; color: var(--ink); }
+.states dd { font-weight: 400; color: var(--ink-2); }
 
 /* ---------- Hindi, small screens */
 :lang(hi) :is(h1, h2, .big.long) { line-height: 1.2; letter-spacing: 0; }
@@ -297,10 +319,6 @@ footer b { display: block; font-size: 19px; font-weight: 500; color: var(--ink);
   .below .slot { grid-area: auto; }
   .facts { grid-template-columns: repeat(2, 1fr); gap: 24px 16px; }
   .months, .steps { grid-template-columns: minmax(0, 1fr); }
-  footer ol { grid-template-columns: 1fr; gap: 22px; }
-  footer li { padding: 0 0 0 30px; }
-  footer li::before { top: 7px; }
-  footer li:not(:last-child)::after { top: 24px; bottom: -24px; left: 5px; right: auto; width: 2px; height: auto; background: repeating-linear-gradient(var(--field) 0 5px, transparent 5px 10px); }
 }
 @media (max-width: 560px) {
   dl { grid-template-columns: 1fr; gap: 12px; }
