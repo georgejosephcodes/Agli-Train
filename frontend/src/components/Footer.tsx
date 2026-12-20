@@ -63,7 +63,7 @@ function Diagram({ flow }: { flow: number }) {
             <text x="18" y="37">{t(name)}</text><text className="job" x="18" y="62">{t(job)}</text>
           </g>
         ))}
-        {lines.map(([id, [, x, y]]) => step(id) > 0 && <g key={id} className="number" transform={`translate(${x} ${y})`}><circle r="13" /><text y="5.500" textAnchor="middle">{step(id)}</text></g>)}
+        {lines.map(([id, [, x, y]]) => steps.some(s => s.lines[0] === id) && <g key={id} className="number" transform={`translate(${x} ${y})`}><circle r="13" /><text y="5.500" textAnchor="middle">{step(id)}</text></g>)}
       </svg>
     </div>
   );
