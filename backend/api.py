@@ -73,6 +73,7 @@ def odds(store, first, second, hub, real):
     """What past winters say about a connection, before anybody starts watching it."""
     pair = find_pair(store, first, second, hub)
     table = pair["timetable"]
+    more = pair.get("estimated")  # nights to show, not to count
     past = [n for d, n in pair["growth"].items() if d[5:7] in core.WINTER]
     arrivals = sorted(n[table["hub"]] for n in past)
     leaves, due = sources.end(pair), table["first"]["stops"][table["hub"]]["arrive"]
@@ -87,6 +88,7 @@ def odds(store, first, second, hub, real):
             "hub": table["hub"], "hubs": [{"code": h, "name": table["names"][h]} for h in table.get("hubs", [table["hub"]])],
             "hubName": table["names"][table["hub"]], "wait": leaves - due, "nights": len(arrivals),
             "arrivals": arrivals, "past": sorted((d, n[table["hub"]]) for d, n in pair["growth"].items() if d[5:7] in core.WINTER),
+            "earlier": {**more, "nights": sorted(more["nights"].items())} if more else None,
             "safe": {c: core.safe_departure(arrivals, spread) for c, spread in core.CHANGES.items()}, "changes": core.CHANGES,
             "chances": {c: {"value": p, "text": core.percent(p)} for c, p in chances.items()},
             "replays": [{"night": k, "date": n["date"]} for k, n in pair["nights"].items()], "live": tonight or None}

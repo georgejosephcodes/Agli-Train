@@ -111,7 +111,7 @@ It builds the page with npm, so CloudShell needs Node 22.12 or newer (`node -v`)
 - Later trains are listed only for 12003 and 20156.
 - Live reports come from a third party and can be late, missing or wrong. Confirm with the station.
 - The history is from winter nights, so live chances are meant for December to February.
-- History comes from a third party and covers few winters.
+- History comes from a third party. New Delhi recorded 12003 for two winters only, and the odds use those 178 nights. For four more winters the page shows estimates from Ghaziabad, the stop before: its arrival plus the usual 44 minutes. Checked across winters on 174 nights with both records, the estimate was right 170 times for a 15 minute change. Estimates are marked and never counted.
 - The second train is assumed to leave on time unless a live report says otherwise.
 - The named change times are our estimates, not measurements. Passengers can enter their own, 5 to 120 minutes.
 - Delays are winter delays from any cause. We do not claim fog caused them.

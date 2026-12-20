@@ -5,9 +5,10 @@ import pathlib
 import core
 
 DATA = pathlib.Path(__file__).parent / "data"
-TIMETABLE, NIGHTS, GROWTH = (json.loads((DATA / f"{n}.json").read_text()) for n in ("timetable", "nights", "growth"))
+TIMETABLE, NIGHTS, GROWTH, ESTIMATED = (json.loads((DATA / f"{n}.json").read_text())
+                                        for n in ("timetable", "nights", "growth", "estimated"))
 # The one connection we tested the alert rule on. pairs.py builds the same shape for any other.
-DEMO = {"id": "12003-20156-NDLS", "timetable": TIMETABLE, "growth": GROWTH, "nights": NIGHTS}
+DEMO = {"id": "12003-20156-NDLS", "timetable": TIMETABLE, "growth": GROWTH, "nights": NIGHTS, "estimated": ESTIMATED}
 LEAD = 18  # replays and live checks begin this long before the first stop is due
 SPEED = 60  # replay seconds per real second
 

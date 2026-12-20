@@ -51,6 +51,10 @@ class Api(unittest.TestCase):
             self.assertEqual(self.create(change=bad)[0], 400, bad)
             self.assertEqual(self.call("PATCH", path, {"change": bad}, 125)[0], 400, bad)
         odds = self.call("GET", "/pairs/12003/20156")[1]
+        recorded, earlier = dict(odds["past"]), dict(odds["earlier"]["nights"])
+        self.assertEqual((len(recorded), odds["nights"]), (178, 178))  # estimates are shown, never counted
+        self.assertFalse(recorded.keys() & earlier.keys())
+        self.assertGreater(odds["earlier"]["right"] / odds["earlier"]["checked"], .95)
         self.assertGreater(odds["chances"]["5"]["value"], odds["chances"]["60"]["value"])
 
     def test_future_reports_are_never_shown(self):
