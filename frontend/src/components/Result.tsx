@@ -39,11 +39,10 @@ export function Result({ odds: p, busy, onHub, onYard, onProblem, onTrip }: {
     }
   };
   const share = async () => {
-    const text = `${p.first.train}, then ${p.second.train} at ${p.hubName}: ${chance.text} chance of making the change on a winter night.`;
     const url = `${location.origin}${location.pathname}#${p.pair}`;
     try {
-      if (navigator.share) return await navigator.share({ title: "Agli Train", text, url });
-      await navigator.clipboard.writeText(`${text} ${url}`);
+      if (navigator.share) return await navigator.share({ title: "Agli Train", url });
+      await navigator.clipboard.writeText(url);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch (error) {
