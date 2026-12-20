@@ -121,6 +121,7 @@ export const HI: Record<string, string> = {
   "Or replay a real night": "या एक असली रात दोबारा देखें", "Replay a real night": "एक असली रात दोबारा देखें",
   "{1}, missed": "{1}, छूट गई", "{1}, caught": "{1}, मिल गई", "{1}, reports went silent": "{1}, रिपोर्ट बंद हो गई",
   "Get the alert by email": "ईमेल पर चेतावनी पाएँ", "Alert code": "अलर्ट कोड",
+  "For security, email alerts need a private code, as our demo video explains.": "सुरक्षा के लिए ईमेल अलर्ट में निजी कोड चाहिए, जैसा हमारे डेमो वीडियो में बताया गया है।",
   "Without a code, alerts show on this page only.": "कोड के बिना चेतावनी सिर्फ़ इसी पेज पर दिखेगी।",
   "The fog behind this page thickens as your chance falls.": "संभावना घटने पर पीछे का कोहरा घना होता जाता है।",
   "Every window is a real night": "हर खिड़की एक असली रात है",

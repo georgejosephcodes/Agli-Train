@@ -105,7 +105,7 @@ export function Result({ odds: p, busy, onHub, onYard, onProblem, onTrip }: {
             {(p.live || replays.length > 0) && (
               <details><summary>{t("Get the alert by email")}</summary>
                 <label>{t("Alert code")}<input value={code} onChange={e => setCode(e.target.value)} autoComplete="off" maxLength={100} aria-describedby="code-help" /></label>
-                <small id="code-help">{t("Without a code, alerts show on this page only.")}</small></details>
+                <small id="code-help">{t("For security, email alerts need a private code, as our demo video explains. Without a code, alerts show on this page only.")}</small></details>
             )}
             <p className="note">{t(p.estimate
               ? `This is an estimate. Arrivals of ${p.first.train} at ${p.hubName} are not recorded, so we carry its delay at ${p.estimate.stop} forward ${wait(p.estimate.gap)}. The real spread is wider, and we cannot replay or watch this one.`
