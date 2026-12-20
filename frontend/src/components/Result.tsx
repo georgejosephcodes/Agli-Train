@@ -93,6 +93,11 @@ export function Result({ odds: p, busy, onHub, onYard, onProblem, onTrip }: {
                 {speed === "own" && <motion.div className="fold" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}><Minutes value={own} onValue={setOwn} /></motion.div>}
               </AnimatePresence>
             </fieldset>
+            {(p.live || replays.length > 0) && (
+              <details><summary>{t("Get the alert by email")}</summary>
+                <label>{t("Alert code")}<input value={code} onChange={e => setCode(e.target.value)} autoComplete="off" maxLength={100} aria-describedby="code-help" /></label>
+                <small id="code-help">{t("For security, email alerts need a private code, as our demo video explains. Enter it, then start a trip below. Without a code, alerts show on this page only.")}</small></details>
+            )}
             <div className="actions">
               {p.live && <button type="button" disabled={busy || !!starting} className={starting === "live" ? "busy" : ""} onClick={() => begin("live")}>
                 {t(p.live === today() ? "Watch tonight's trains live" : `Watch live, the train that left on ${day(p.live)}`)}</button>}
@@ -102,11 +107,6 @@ export function Result({ odds: p, busy, onHub, onYard, onProblem, onTrip }: {
                   <button key={r.night} type="button" className="quiet" disabled={busy || !!starting} onClick={() => begin(r.night)}>{t(`${day(r.date)}, ${ENDING[r.night]}`)}</button>
                 ))}</div></>}
             </div>
-            {(p.live || replays.length > 0) && (
-              <details><summary>{t("Get the alert by email")}</summary>
-                <label>{t("Alert code")}<input value={code} onChange={e => setCode(e.target.value)} autoComplete="off" maxLength={100} aria-describedby="code-help" /></label>
-                <small id="code-help">{t("For security, email alerts need a private code, as our demo video explains. Without a code, alerts show on this page only.")}</small></details>
-            )}
             <p className="note">{t(p.estimate
               ? `This is an estimate. Arrivals of ${p.first.train} at ${p.hubName} are not recorded, so we carry its delay at ${p.estimate.stop} forward ${wait(p.estimate.gap)}. The real spread is wider, and we cannot replay or watch this one.`
               : `Timetable as of ${day(p.asOf)}. Check that both trains run on your date.`)}</p>
