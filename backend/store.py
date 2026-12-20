@@ -48,6 +48,9 @@ class MemoryStore:
     def claim_alert(self, trip, key, alert):
         """True for the first caller only, so a retried run cannot send twice."""
         with self.lock:
+            current = self.trips.get(trip["id"])
+            if not current or current["version"] != trip["version"]:
+                return False
             alerts = self.alerts_by_trip.setdefault(trip["id"], {})
             if key in alerts:
                 return False
@@ -58,9 +61,21 @@ class MemoryStore:
         with self.lock:
             self.alerts_by_trip.get(trip_id, {}).pop(key, None)
 
+    def alert_recorded(self, trip_id, key):
+        with self.lock:
+            alert = self.alerts_by_trip.get(trip_id, {}).get(key)
+            return alert is not None and not alert.get("pending")
+
+    def finish_alert(self, trip, key, alert):
+        with self.lock:
+            alerts = self.alerts_by_trip.get(trip["id"], {})
+            if key in alerts:
+                alerts[key] = copy.deepcopy(alert)
+
     def alerts(self, trip_id):
         with self.lock:
-            return [copy.deepcopy(a) for _, a in sorted(self.alerts_by_trip.get(trip_id, {}).items())]
+            return sorted((copy.deepcopy(a) for a in self.alerts_by_trip.get(trip_id, {}).values()
+                           if not a.get("pending")), key=lambda a: a["at"])
 
     def set_last_run(self, real):
         self.last_run = real
@@ -124,6 +139,7 @@ class DynamoStore:
             return False
 
     def delete(self, trip_id):
+        self.table.delete_item(Key={"pk": f"TRIP#{trip_id}", "sk": "META"})
         self.stop_watching(trip_id)
         for item in self._query(f"TRIP#{trip_id}"):
             self.table.delete_item(Key={"pk": item["pk"], "sk": item["sk"]})
@@ -136,6 +152,9 @@ class DynamoStore:
 
     def claim_alert(self, trip, key, alert):
         """True for the first caller only, so a retried run cannot send twice."""
+        current = self.get(trip["id"])
+        if not current or current["version"] != trip["version"]:
+            return False
         try:
             self.table.put_item(Item=self._item(f"TRIP#{trip['id']}", f"ALERT#{key}", alert, trip["created"]),
                                 ConditionExpression="attribute_not_exists(pk)")
@@ -146,8 +165,21 @@ class DynamoStore:
     def release_alert(self, trip_id, key):
         self.table.delete_item(Key={"pk": f"TRIP#{trip_id}", "sk": f"ALERT#{key}"})
 
+    def alert_recorded(self, trip_id, key):
+        item = self.table.get_item(Key={"pk": f"TRIP#{trip_id}", "sk": f"ALERT#{key}"},
+                                   ConsistentRead=True).get("Item")
+        return item is not None and not json.loads(item["data"]).get("pending")
+
+    def finish_alert(self, trip, key, alert):
+        try:
+            self.table.put_item(Item=self._item(f"TRIP#{trip['id']}", f"ALERT#{key}", alert, trip["created"]),
+                                ConditionExpression="attribute_exists(pk)")
+        except self.conflict:
+            pass  # The passenger stopped the trip while the publish was in progress.
+
     def alerts(self, trip_id):
-        return [json.loads(i["data"]) for i in self._query(f"TRIP#{trip_id}") if i["sk"].startswith("ALERT#")]
+        alerts = [json.loads(i["data"]) for i in self._query(f"TRIP#{trip_id}") if i["sk"].startswith("ALERT#")]
+        return sorted((a for a in alerts if not a.get("pending")), key=lambda a: a["at"])
 
     def set_last_run(self, real):
         self.table.put_item(Item=self._item("HEALTH", "WATCHER", real, real))
@@ -170,7 +202,7 @@ class DynamoStore:
         self.table.put_item(Item=self._item("PAIR", key, pair, time.time()))
 
     def get_pair(self, key):
-        item = self.table.get_item(Key={"pk": "PAIR", "sk": key}).get("Item")
+        item = self.table.get_item(Key={"pk": "PAIR", "sk": key}, ConsistentRead=True).get("Item")
         return json.loads(item["data"]) if item else None
 
 

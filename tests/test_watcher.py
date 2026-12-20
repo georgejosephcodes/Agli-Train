@@ -70,6 +70,30 @@ class Watch(unittest.TestCase):
         self.assertEqual(self.sent, [])
         self.assertEqual([a["emailed"] for a in self.store.alerts("t")], [False])
 
+    def test_overlapping_run_does_not_consume_a_failed_publish(self):
+        self.store.create(new_trip("missed"))
+        before = self.store.get("t")
+
+        def broken(subject, body):
+            self.assertEqual(self.store.alerts("t"), [])
+            watcher.check(self.store, before, self.notify, 386)
+            raise OSError("no network")
+
+        with self.assertRaises(OSError):
+            watcher.check(self.store, before, broken, 385)
+        self.assertEqual(self.sent, [])
+        watcher.run(self.store, self.notify, 445)
+        self.assertEqual(len(self.sent), 1)
+        self.assertEqual(self.store.alerts("t")[0]["at"], 22 * 60 + 52)
+
+    def test_watcher_snapshot_cannot_alert_after_stop(self):
+        self.store.create(new_trip("missed"))
+        before = self.store.get("t")
+        self.store.delete("t")
+        watcher.check(self.store, before, self.notify, 385)
+        self.assertEqual(self.sent, [])
+        self.assertEqual(self.store.alerts("t"), [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -6,15 +6,23 @@ export function useTrip(id: string, initial: Trip | null, onGone: (text?: string
   const [trip, setTrip] = useState(initial);
   const [problem, setProblem] = useState("");
   const newest = useRef(0), timer = useRef<number>(undefined), ended = useRef(0), gone = useRef(onGone);
+  const stopping = useRef(false), writes = useRef(Promise.resolve());
   gone.current = onGone;
 
   const refresh = useCallback(async (method = "GET", body?: unknown) => {
+    if (stopping.current) return;
     clearTimeout(timer.current);
     const mine = ++newest.current;
     let pause = 3000;
     try {
-      const next = await call<Trip>(method, `/trips/${id}`, body);
-      if (mine !== newest.current) return;
+      const path = `/trips/${id}`;
+      let next: Trip | undefined;
+      if (method === "PATCH") {
+        const write = writes.current.then(() => stopping.current ? undefined : call<Trip>(method, path, body));
+        writes.current = write.then(() => {}, () => {});
+        next = await write;
+      } else next = await call<Trip>(method, path);
+      if (!next || mine !== newest.current) return;
       setProblem("");
       setTrip(next);
       if (next.mode === "live") pause = 20_000;
@@ -43,13 +51,17 @@ export function useTrip(id: string, initial: Trip | null, onGone: (text?: string
   }, [refresh]); // `initial` only matters for the first answer
 
   const stop = async () => {
+    if (stopping.current) return;
+    stopping.current = true;
     clearTimeout(timer.current);
-    newest.current++;
+    const mine = ++newest.current;
     try {
       await call("DELETE", `/trips/${id}`);
-      gone.current();
+      if (mine === newest.current) gone.current();
     } catch (error) {
+      if (mine !== newest.current) return;
       if ((error as ApiError).status === 404) return gone.current();
+      stopping.current = false;
       setProblem((error as Error).message);
       timer.current = window.setTimeout(refresh, 3000);
     }

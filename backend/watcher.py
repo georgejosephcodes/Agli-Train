@@ -46,13 +46,18 @@ def check(store, trip, notify, real, run=None):
         if alert:
             key = result["last"]["stop"]
             entry = {"at": moment, "chance": result["chance"], "reason": result["reason"], "emailed": trip["email"]}
-            # shortcut: a crash between claim and send loses that email, add a retry queue if that matters.
-            if store.claim_alert(trip, key, entry) and trip["email"]:
+            claim = {**entry, "pending": True} if trip["email"] else entry
+            if not store.claim_alert(trip, key, claim):
+                # Only the publisher may advance past a pending alert. A failed publish releases it for retry.
+                if not store.alert_recorded(trip["id"], key):
+                    return
+            elif trip["email"]:
                 try:
                     notify(*message(trip, result, pair))
                 except Exception:
                     store.release_alert(trip["id"], key)
                     raise
+                store.finish_alert(trip, key, entry)
         trip = {**trip, "latch": latch, "checked": moment}
     # A failed save means the passenger changed the trip meanwhile. The next run picks it up.
     if store.update(trip) and moment >= result["departure"]:

@@ -90,11 +90,14 @@ export const HI: Record<string, string> = {
   "We count what happened on real past winter nights.": "हम पिछली सर्दियों की असली रातों में जो हुआ, उसे गिनते हैं।", "Nothing here is a trained model.": "यहाँ कोई प्रशिक्षित मॉडल नहीं है।",
   "We tested the alert rule on one connection, 12003 then 20156: set on winter 2023–24, then tried on winter 2024–25, 88 nights with 9 missed connections.": "चेतावनी का नियम हमने एक ही कनेक्शन पर परखा, 12003 फिर 20156: सर्दी 2023–24 पर तय किया, फिर सर्दी 2024–25 की 88 रातों पर आज़माया, जिनमें 9 बार ट्रेन छूटी।",
   "This assumes a 15 minute change and 20156 leaving on time.": "इसमें 15 मिनट में ट्रेन बदलना और 20156 का समय पर छूटना माना गया है।", "Other pairs use the same rule without their own test.": "बाक़ी जोड़ियों पर यही नियम बिना अलग जाँच के चलता है।",
+  "We reran the test winter after removing silence-only alerts.": "सिर्फ़ नई रिपोर्ट न आने पर भेजी जाने वाली चेतावनियाँ हटाकर हमने उसी सर्दी के रिकॉर्ड पर दोबारा जाँच की।",
+  "False alarms fell from two to one.": "ग़लत चेतावनियाँ दो से घटकर एक रह गईं।",
   "Nine misses is a small test.": "नौ चूक की जाँच छोटी है।", "A carefully tuned simple rule does about as well at alerting.": "ध्यान से ठीक किया गया सरल नियम भी लगभग इतनी ही अच्छी चेतावनी देता है।",
   "Ours also shows the chance and how wide the arrival range is.": "हमारा तरीक़ा संभावना और पहुँचने के समय का फैलाव भी दिखाता है।",
   "Limits: third-party history, winter delays from any cause, our own estimates of change time, and the second train is assumed to leave on time.": "सीमाएँ: रिकॉर्ड किसी और स्रोत के हैं, देरी का कारण कुछ भी हो सकता है, ट्रेन बदलने का समय हमारा अनुमान है, और दूसरी ट्रेन समय पर छूटेगी ऐसा माना गया है।",
   "Runs on AWS": "AWS पर चलता है", "Checks trips every minute": "हर मिनट यात्राओं की जाँच", "Saves trips and alerts": "यात्राएँ और चेतावनियाँ सहेजता है", "Sends one email": "एक ईमेल भेजता है", "Serves this page": "यह पेज दिखाता है",
   "Last check {1} s ago": "आख़िरी जाँच {1} सेकंड पहले", "Last check {1} min ago": "आख़िरी जाँच {1} मिनट पहले", "This copy runs on a laptop, without AWS.": "यह कॉपी लैपटॉप पर चल रही है, AWS के बिना।",
+  "Watcher status unavailable.": "निगरानी की स्थिति उपलब्ध नहीं है।",
 };
 export const MONTHS: Record<string, string> = { January: "जनवरी", February: "फ़रवरी", March: "मार्च", April: "अप्रैल", May: "मई", June: "जून", July: "जुलाई",
   August: "अगस्त", September: "सितंबर", October: "अक्टूबर", November: "नवंबर", December: "दिसंबर" };

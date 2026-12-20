@@ -20,6 +20,16 @@ class Replay(unittest.TestCase):
                 self.assertNotIn(stop, sources.reports_at(night, r["reported"] - 1))
                 self.assertIn(stop, sources.reports_at(night, r["reported"]))
 
+    def test_missed_demo_gap_and_recovery(self):
+        trip = {"night": "missed", "change": "luggage"}
+        for now in range(22 * 60 + 43, 22 * 60 + 52):
+            result = sources.look(trip, now)
+            self.assertEqual((result["state"], result["chance"]), ("Lost contact", None))
+        result = sources.look(trip, 22 * 60 + 52)
+        self.assertEqual((result["state"], result["chanceText"], result["last"]["name"], result["last"]["late"]),
+                         ("At risk", "under 5%", "Ghaziabad", 72))
+        self.assertEqual(sources.look(trip, 23 * 60 + 25)["state"], "Departed")
+
 
 if __name__ == "__main__":
     unittest.main()

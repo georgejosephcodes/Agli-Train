@@ -1,6 +1,6 @@
 # Agli Train
 
-**Will you catch your next train?** Enter any two Indian trains. Agli Train ("next train" in Hindi) finds where you can change and shows how often past winter nights would have let you make it. It can then watch the trip, live or as a replay of a real night, and sends one email when the connection is at risk.
+**Will you catch your next train?** Enter two Indian train numbers. When enough history is available, Agli Train ("next train" in Hindi) finds where you can change and shows how often past winter nights would have let you make it. It can then watch the trip live or replay a real night. Trips started with the alert code can send risk emails.
 
 Built for the WeMakeDevs x AWS Winter Hacks, on the "Fog Mode" idea.
 
@@ -25,7 +25,7 @@ There is no trained model and no AI service. The app counts what happened on rea
 2. Add how long each past winter night took from there. This gives a spread of possible arrivals.
 3. If the next station should have reported by now, drop the nights that no longer fit. With fewer than 10 left, say "Lost contact" and show no percentage.
 4. The chance is the share of arrival and change-time combinations that reach the second train.
-5. Email once when the chance falls below 25%, and only on the strength of a real station report. Feeds often skip a station, so silence alone changes the screen but sends nothing.
+5. With a valid alert code, email when a fresh station report puts the chance below 25%. Two distinct on-track reports re-arm the alert. Feeds often skip a station, so silence alone changes the screen.
 
 A replay uses only nights before the one being replayed.
 
@@ -75,7 +75,7 @@ Amplify (page) -> API Gateway -> API Lambda -> DynamoDB
                                      |<- Run history of any train
 ```
 
-Conditional writes in DynamoDB mean a repeated run sends one email, not two.
+DynamoDB uses a conditional write to let one watcher claim each alert before publishing it to SNS. Publish failures can be retried. If the watcher stops during publishing, the alert can stay pending.
 
 ## Run it on a laptop
 

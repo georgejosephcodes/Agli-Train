@@ -44,8 +44,12 @@ class Api(unittest.TestCase):
         path = f"/trips/{trip['tripId']}"
         self.assertLess(self.call("PATCH", path, {"change": "90"}, 120)[1]["chance"],
                         self.call("PATCH", path, {"change": "5"}, 120)[1]["chance"])
-        for bad in ("4", "121", "-5", "2.5", 25, ""):
+        for change in ("quick", "luggage", "elders", "5", "23", "120"):
+            self.assertEqual(self.call("PATCH", path, {"change": change}, 120)[0], 200)
+            self.assertEqual(self.call("GET", path, real=125)[1]["change"], change)
+        for bad in ("4", "121", "-5", "2.5", 25, "", "abc"):
             self.assertEqual(self.create(change=bad)[0], 400, bad)
+            self.assertEqual(self.call("PATCH", path, {"change": bad}, 125)[0], 400, bad)
         odds = self.call("GET", "/pairs/12003/20156")[1]
         self.assertGreater(odds["chances"]["5"]["value"], odds["chances"]["60"]["value"])
 
@@ -69,6 +73,8 @@ class Api(unittest.TestCase):
         self.assertEqual(self.call("GET", "/trips/../x")[0], 404)
         self.assertEqual(self.call("PATCH", "/trips/" + "a" * 16, {"skip": 1})[0], 404)
         self.assertEqual(self.call("PUT", path)[0], 405)
+        self.assertEqual(self.call("DELETE", path)[0], 200)
+        self.assertEqual(self.call("DELETE", path)[0], 404)
 
     def test_health(self):
         self.store.set_last_run(5)

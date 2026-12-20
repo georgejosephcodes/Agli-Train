@@ -9,6 +9,7 @@ export function Spread({ first, second, departure, minutes, columns: { bins, siz
 }) {
   const { t } = useText(), [chosen, setChosen] = useState<number | null>(null);
   const top = Math.max(...bins.map(b => b.nights.length)), last = bins.length - 1, bin = bins.find(b => b.from === chosen);
+  const marker = Math.min(100, ((departure + 1 - bins[0].from) / (bins.length * size)) * 100);
   const say = (b: (typeof bins)[number]) => t(`${b.name}: ${b.nights.length} of ${times.length} past nights`);
   return (
     <section className="panel">
@@ -22,7 +23,9 @@ export function Spread({ first, second, departure, minutes, columns: { bins, siz
             {open && i === last ? <span>{t("later")}</span> : i % 3 === 0 && i < last - 1 && <span>{clock(b.from - 1)}</span>}
           </div>
         ))}
-        <div className="leaves" style={{ left: `${((departure + 1 - bins[0].from) / (bins.length * size)) * 100}%` }}><b>{t(`${second} leaves ${clock(departure)}`)}</b></div>
+        <div className="leaves" style={{ left: `${marker}%` }}>
+          <b style={{ transform: `translateX(${100 - marker}%)` }}>{t(`${second} leaves ${clock(departure)}`)}</b>
+        </div>
       </div>
       <p className="readout">{bin ? say(bin) : t("Tap or point at a column for its count.")}</p>
       <details><summary>{t("Show as a table")}</summary>

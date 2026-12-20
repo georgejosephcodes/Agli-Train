@@ -8,6 +8,7 @@ import core
 import sources
 
 IST = timezone(timedelta(hours=5, minutes=30))
+EPOCH = datetime(1970, 1, 1, tzinfo=timezone.utc)
 URL = "https://ir.railcore.tech/v1/trains/%s/live?date=%s"
 FIRST, SECOND = sources.TIMETABLE["first"]["train"], sources.TIMETABLE["second"]["train"]
 DAILY_CAP = 80  # the free plan allows 100 a day
@@ -17,7 +18,7 @@ KEEP_HOURS = 23  # RailCore's terms allow 24
 
 
 def today(real):
-    return datetime.fromtimestamp(real, IST).strftime("%Y-%m-%d")
+    return (EPOCH + timedelta(seconds=real)).astimezone(IST).date().isoformat()
 
 
 def minute(date, real):

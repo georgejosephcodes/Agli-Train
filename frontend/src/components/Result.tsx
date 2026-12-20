@@ -35,7 +35,6 @@ export function Result({ odds: p, busy, onHub, onYard, onProblem, onTrip }: {
       onTrip(await call<Trip>("POST", "/trips", { pair: p.pair, night, alertCode: code.trim(), change }));
     } catch (error) {
       onProblem((error as Error).message);
-      scrollTo({ top: 0 });
       setStarting("");
     }
   };
@@ -77,7 +76,7 @@ export function Result({ odds: p, busy, onHub, onYard, onProblem, onTrip }: {
           </Board>
           <div className="controls solid">
             {p.hubs.length > 1 && (
-              <label>{t("Change at")}<select value={p.hub} disabled={busy} onChange={e => onHub(e.target.value)}>
+              <label>{t("Change at")}<select value={p.hub} disabled={busy || !!starting} onChange={e => onHub(e.target.value)}>
                 {p.hubs.map(h => <option key={h.code} value={h.code}>{h.name}</option>)}</select></label>
             )}
             <fieldset>
@@ -96,12 +95,12 @@ export function Result({ odds: p, busy, onHub, onYard, onProblem, onTrip }: {
               </AnimatePresence>
             </fieldset>
             <div className="actions">
-              {p.live && <button type="button" disabled={!!starting} className={starting === "live" ? "busy" : ""} onClick={() => begin("live")}>
+              {p.live && <button type="button" disabled={busy || !!starting} className={starting === "live" ? "busy" : ""} onClick={() => begin("live")}>
                 {t(p.live === today() ? "Watch tonight's trains live" : `Watch live, the train that left on ${day(p.live)}`)}</button>}
               {replays.length > 0 && <>
                 <p className="label">{t(p.live ? "Or replay a real night" : "Replay a real night")}</p>
                 <div className="replays">{replays.map(r => (
-                  <button key={r.night} type="button" className="quiet" disabled={!!starting} onClick={() => begin(r.night)}>{t(`${day(r.date)}, ${ENDING[r.night]}`)}</button>
+                  <button key={r.night} type="button" className="quiet" disabled={busy || !!starting} onClick={() => begin(r.night)}>{t(`${day(r.date)}, ${ENDING[r.night]}`)}</button>
                 ))}</div></>}
             </div>
             {(p.live || replays.length > 0) && (

@@ -179,17 +179,18 @@ def assess(nights, timetable, reports, now, change="luggage", disrupted=None, de
 def step(latch, result):
     """One alert per risk. Re-arms after two different stops report On track. Returns (latch, alert)."""
     latched, clear, stop = latch["latched"], latch["clear"], latch["stop"]
-    if result["state"] in ("Disrupted", "Departed", "Lost contact"):
-        return latch, False
     here = result["last"]["stop"] if result["last"] else None
+    fresh = here is not None and here != stop
+    if result["state"] in ("Disrupted", "Departed", "Lost contact"):
+        return {**latch, "stop": here} if fresh else latch, False
     if result["state"] != "On track":
         clear = 0
-    elif here != stop:
+    elif fresh:
         clear += 1
     if clear >= 2:
         latched = False
-    alert = result["state"] == "At risk" and result["confirmed"] and not latched
-    return {"latched": latched or alert, "clear": clear, "stop": here}, alert
+    alert = fresh and result["state"] == "At risk" and result["confirmed"] and not latched
+    return {"latched": latched or alert, "clear": clear, "stop": here or stop}, alert
 
 
 NEW_LATCH = {"latched": False, "clear": 0, "stop": None}

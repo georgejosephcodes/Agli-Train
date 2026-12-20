@@ -5,6 +5,13 @@ import { plan, YOURS } from "./yard";
 
 const nights = [1340, 1350, 1355, 1390, 1391, 1400, 2230].map(at => ({ at }));
 
+describe("clock", () => {
+  it("wraps replay minutes before and after midnight", () => {
+    expect(clock(-13)).toBe("23:47");
+    expect(clock(1497)).toBe("00:57");
+  });
+});
+
 describe("binned", () => {
   const { bins } = binned(nights, 1390);
   it("keeps every night", () => expect(bins.flatMap(b => b.nights)).toHaveLength(nights.length));

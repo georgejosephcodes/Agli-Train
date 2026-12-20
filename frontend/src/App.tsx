@@ -95,6 +95,7 @@ export function App() {
   const yard = state && busy ? { ...state, risk: 1 } : state; // fog closes in while we look
 
   const flat = <Flat state={yard} />;
+  const request = asked.current;
   return (
     <>
       <div className="stage">
@@ -107,14 +108,25 @@ export function App() {
           {problem && <motion.div className="alarm solid" role="alert" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}>
             <p className="problem">{t(problem)}</p></motion.div>}
         </AnimatePresence>
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div key={view.name} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0, transitionEnd: { transform: "none" } }} exit={{ opacity: 0, transition: { duration: 0.2 } }}>
-            {view.name === "start" && <Start trains={trains} setTrains={setTrains} busy={busy} check={check} sample={SAMPLE} story={story} onStep={setStep} />}
-            {view.name === "odds" && <Result key={view.odds.pair} odds={view.odds} busy={busy} onHub={hub => check(view.odds.first.train, view.odds.second.train, hub)} onYard={setLive}
-              onProblem={setProblem} onTrip={trip => { setProblem(""); go({ name: "trip", id: trip.tripId, trip }, trip.tripId); }} />}
-            {view.name === "trip" && <TripView id={view.id} initial={view.trip} onYard={setLive} onGone={leave} />}
-          </motion.div>
-        </AnimatePresence>
+        <motion.div key={view.name} initial={view.name === "start" ? false : { opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0, transitionEnd: { transform: "none" } }}>
+          {view.name === "start" && <Start trains={trains} setTrains={setTrains} busy={busy} check={check} sample={SAMPLE} story={story} onStep={setStep} />}
+          {view.name === "odds" && <Result key={view.odds.pair} odds={view.odds} busy={busy} onHub={hub => check(view.odds.first.train, view.odds.second.train, hub)} onYard={setLive}
+            onProblem={text => {
+              if (request !== asked.current) return;
+              setProblem(text);
+              scrollTo({ top: 0 });
+            }} onTrip={trip => {
+              if (request !== asked.current) {
+                void call("DELETE", `/trips/${trip.tripId}`).catch(() => {});
+                return;
+              }
+              asked.current++;
+              setProblem("");
+              go({ name: "trip", id: trip.tripId, trip }, trip.tripId);
+            }} />}
+          {view.name === "trip" && <TripView id={view.id} initial={view.trip} onYard={setLive}
+            onGone={text => { if (request === asked.current) leave(text); }} />}
+        </motion.div>
         <TrackRecord />
         <Footer />
       </main>

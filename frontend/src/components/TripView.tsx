@@ -30,8 +30,8 @@ function Watching({ trip, stale, refresh, stop, onYard }: { trip: Trip; stale: b
 
   useEffect(() => title.current?.focus({ preventScroll: true }), []);
   useEffect(() => {
-    onYard({ bins: columns?.bins ?? [], due: end.due, second: trip.second, hub: trip.hub, risk: trip.chance === null ? 1 : 1 - trip.chance, signal: SIGNALS[trip.state] ?? "none", gone: over });
-  }, [columns, trip.chance, trip.state, trip.second, trip.hub, end.due, over, onYard]);
+    onYard({ bins: columns?.bins ?? [], due: end.due, second: trip.second, hub: trip.last?.name ?? trip.hub, risk: trip.chance === null ? 1 : 1 - trip.chance, signal: SIGNALS[trip.state] ?? "none", gone: over });
+  }, [columns, trip.chance, trip.state, trip.second, trip.hub, trip.last?.name, end.due, over, onYard]);
 
   const pick = (value: string) => {
     setOwn(value === "own");

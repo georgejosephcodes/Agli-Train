@@ -197,7 +197,7 @@ dd { margin: 2px 0 0; font-weight: 500; line-height: 1.35; }
 .bin span { position: absolute; bottom: 0; left: 0; font-size: 14px; color: var(--ink-2); white-space: nowrap; transform: translateX(-50%); }
 .bin:first-child span { transform: none; }
 .leaves { position: absolute; top: 0; bottom: 28px; border-left: 2px solid var(--sign); pointer-events: none; }
-.leaves b { position: absolute; top: -32px; right: 0; padding: 2px 10px; transform: translateX(50%); font-size: 15px; font-weight: 600; white-space: nowrap; color: var(--on-sign); background: var(--sign); border-radius: 6px; }
+.leaves b { position: absolute; top: -32px; right: 0; padding: 2px 10px; font-size: 15px; font-weight: 600; white-space: nowrap; color: var(--on-sign); background: var(--sign); border-radius: 6px; }
 .chart + .readout { margin: 10px 0; }
 table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 th, td { padding: 12px 16px 12px 0; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }

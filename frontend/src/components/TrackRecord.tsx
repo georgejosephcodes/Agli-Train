@@ -22,6 +22,7 @@ export function TrackRecord() {
             <td className="false"><small className="phone" aria-hidden="true">{t("False alarms")}</small>{t(`${wrong} of ${OTHERS}`)}<Dots hit={wrong} all={OTHERS} /></td></tr>
         ))}</tbody>
       </table>
+      <p>{t("We reran the test winter after removing silence-only alerts. False alarms fell from two to one.")}</p>
       <p>{t("Nine misses is a small test. A carefully tuned simple rule does about as well at alerting. Ours also shows the chance and how wide the arrival range is.")}</p>
       <p>{t("Limits: third-party history, winter delays from any cause, our own estimates of change time, and the second train is assumed to leave on time. Check that both trains run on your date.")}</p>
     </section>

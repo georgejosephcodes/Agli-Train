@@ -24,6 +24,11 @@ class Arrivals(unittest.TestCase):
     def test_long_silence_is_lost_contact(self):
         self.assertIsNone(core.possible_arrivals(NIGHTS, STOPS, {"A": 0}, 200))
 
+    def test_fitting_nights_boundary(self):
+        slow = [{"A": 0, "B": 60 + i, "HUB": 100 + i} for i in range(20)]
+        self.assertEqual(len(core.possible_arrivals(slow, STOPS, {"A": 0}, 85)), 10)
+        self.assertIsNone(core.possible_arrivals(slow, STOPS, {"A": 0}, 86))
+
     def test_before_any_report_past_nights_are_used_as_they_were(self):
         self.assertEqual(min(core.possible_arrivals(NIGHTS, STOPS, {}, 0)), 100)
 
@@ -49,6 +54,15 @@ def look(reports, now, **kw):
 
 
 class Assess(unittest.TestCase):
+    def test_alert_threshold_is_strict_and_equality_makes_the_train(self):
+        for made in (24, 25, 26):
+            with self.subTest(made=made):
+                # A five-minute change exactly makes 23:25 on the earlier sample.
+                nights = [{"GZB": 1350, "NDLS": 1400 if i < made else 1401} for i in range(100)]
+                result = core.assess(nights, TIMETABLE, {"GZB": 1350}, 1350, change="5")
+                self.assertAlmostEqual(result["chance"], made / 100)
+                self.assertEqual(core.step(core.NEW_LATCH, result)[1], made < 25)
+
     def test_states(self):
         self.assertEqual(look({"CNB": 1008}, 1010)["state"], "On track")
         self.assertEqual(look({"CNB": 1038}, 1040)["state"], "Tight")
@@ -133,6 +147,10 @@ class Latch(unittest.TestCase):
     def test_silence_alone_sends_nothing(self):
         result = {"state": "At risk", "confirmed": False, "last": {"stop": "A"}}
         self.assertFalse(core.step(core.NEW_LATCH, result)[1])
+
+    def test_recalculation_of_same_report_does_not_send_an_alert(self):
+        self.assertEqual(self.run_states(("On track", "A"), ("At risk", "A"), ("At risk", "B")),
+                         [False, False, True])
 
 
 class Safe(unittest.TestCase):

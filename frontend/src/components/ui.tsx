@@ -16,9 +16,11 @@ export function Key({ first = "Enough time to change", yours = true }: { first?:
 /** Counts up to a percentage. Screen readers get the final text at once. */
 export function Chance({ text }: { text: string }) {
   const { t } = useText(), calm = useReducedMotion(), value = Number(text.match(/\d+/)?.[0] ?? 0);
-  const from = useRef(0), [shown, setShown] = useState(calm ? value : 0), [done, setDone] = useState(!!calm);
+  const exact = /^\d+%$/.test(text);
+  const from = useRef(1), [shown, setShown] = useState(calm ? value : 1), [done, setDone] = useState(!!calm);
   useEffect(() => {
-    if (calm || document.hidden) {
+    if (!exact || calm || document.hidden) {
+      from.current = value;
       setShown(value);
       setDone(true);
       return;
@@ -27,9 +29,9 @@ export function Chance({ text }: { text: string }) {
     const run = animate(from.current, value, { duration: 0.9, ease: [0.2, 0.8, 0.2, 1],
       onUpdate: v => { from.current = v; setShown(Math.round(v)); }, onComplete: () => setDone(true) });
     return () => run.stop();
-  }, [value, calm]);
+  }, [value, exact, calm]);
   const final = t(text);
-  return <p className={`big${final.length > 4 ? " long" : ""}`} role="img" aria-label={final}>{done ? final : `${shown}%`}</p>;
+  return <p className={`big${final.length > 4 ? " long" : ""}`} role="img" aria-label={final}>{!exact || done ? final : `${shown}%`}</p>;
 }
 
 /** Minutes a passenger types. Only whole numbers from 5 to 120 are passed on. */

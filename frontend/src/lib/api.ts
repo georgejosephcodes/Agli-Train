@@ -61,10 +61,14 @@ export class ApiError extends Error {
   }
 }
 
+export function apiBase(): string {
+  return ["localhost", "127.0.0.1", "[::1]"].includes(location.hostname) ? "" : window.API_BASE ?? "";
+}
+
 export async function call<T>(method: string, path: string, body?: unknown): Promise<T> {
   let reply: Response;
   try {
-    reply = await fetch((window.API_BASE ?? "") + path, {
+    reply = await fetch(apiBase() + path, {
       method,
       body: body === undefined ? undefined : JSON.stringify(body),
       headers: body === undefined ? undefined : { "content-type": "application/json" },
