@@ -32,3 +32,7 @@ The "On AWS" section of the page shows this as a map with two paths to follow. `
 **Next.** Testing the rule on more connections, later trains for every pair, and station names in Hindi.
 
 Built with Python, React, TypeScript and React Three Fiber.
+
+## AI tools used
+
+Claude Code (Anthropic) helped write the code, tests and documentation, and edited the demo video. The video's voice is AI-generated with Kokoro-82M. The app itself uses no AI model: it counts real past train records.
