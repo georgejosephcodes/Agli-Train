@@ -17,8 +17,8 @@ const STORY = [
   ["On the night, it watches for you", "Each station report narrows the range. If your chance falls below 25%, you get one email while you can still change plans."],
 ] as const;
 
-export function Start({ trains, setTrains, busy, check, sample, story, onStep }: {
-  trains: [string, string]; setTrains: (t: [string, string]) => void; busy: boolean; check: (a: string, b: string) => void;
+export function Start({ trains, setTrains, busy, problem, check, sample, story, onStep }: {
+  trains: [string, string]; setTrains: (t: [string, string]) => void; busy: boolean; problem: string; check: (a: string, b: string) => void;
   sample: readonly [string, string]; story: MotionValue<number>; onStep: (step: Step) => void;
 }) {
   const { t } = useText(), how = useRef<HTMLElement>(null);
@@ -37,7 +37,7 @@ export function Start({ trains, setTrains, busy, check, sample, story, onStep }:
         <div className="pitch">
           <h1>{t("Will you catch your next train?")}</h1>
           <p className="lead"><strong>{t("For anyone changing trains in India this winter.")}</strong> {t("Enter two trains and see how often past winter nights would have let you make the change.")}</p>
-          <Key title="Above: 178 real winter nights of 12003 into New Delhi. One coach is one night, parked at the time it came in." />
+          <Key title="Above: 178 real winter nights of 12003 into New Delhi, December 2023 to February 2025. One coach is one night, parked at the time it came in. Point at a coach to see its date." />
         </div>
         <div className="ticket solid">
           <div className="pair">
@@ -46,6 +46,7 @@ export function Start({ trains, setTrains, busy, check, sample, story, onStep }:
             <label>{t("Then")}<input {...digits} placeholder="20156" value={trains[1]} onChange={e => setTrains([trains[0], e.target.value])} /></label>
           </div>
           <button disabled={busy} className={busy ? "busy" : ""}>{t(busy ? "Reading past winter nights…" : "Check this connection")}</button>
+          {problem && <p className="problem" role="alert">{t(problem)}</p>}
           <p>{t("Try one:")}</p>
           <ul>{EXAMPLES.map(([a, b, where]) => (
             <li key={a}><button type="button" className="row" disabled={busy} onClick={() => check(a, b)}><b>{t(`${a}, then ${b}`)}</b> <small>{t(where)}</small></button></li>

@@ -22,6 +22,8 @@ export interface Odds {
   nights: number;
   arrivals: number[];
   past: [date: string, arrived: number][];
+  /** Winters the station itself did not record, estimated from the stop before it. Not part of the odds. */
+  earlier?: { stop: string; run: number; right: number; checked: number; nights: [date: string, arrived: number][] } | null;
   safe: Record<Change, number>;
   changes: Record<Change, number[]>;
   chances: Record<Change, { value: number; text: string }>;

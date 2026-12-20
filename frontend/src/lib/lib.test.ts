@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { hindi } from "./i18n";
 import { binned, clock } from "./time";
+import { summary, winters } from "./winters";
 import { plan, YOURS } from "./yard";
 
 const nights = [1340, 1350, 1355, 1390, 1391, 1400, 2230].map(at => ({ at }));
@@ -30,6 +31,14 @@ describe("plan", () => {
     for (const c of coaches) expect(Math.sign(c.x - gap)).toBe(c.kind === "late" ? 1 : -1);
   });
   it("puts every night on one siding on paper", () => expect(new Set(plan(state, 1).coaches.map(c => c.x)).size).toBe(1));
+});
+
+describe("winters", () => {
+  const all = winters({ past: [["2023-12-31", 1400], ["2024-01-01", 1300]], earlier: { stop: "Ghaziabad", run: 44, right: 1, checked: 1, nights: [["2024-01-01", 1500], ["2025-12-05", 1350]] } });
+  it("starts a winter in December and puts the newest first", () => expect(all.map(w => [w.year, w.nights.length])).toEqual([[2025, 1], [2023, 2]]));
+  it("keeps the record when there is an estimate too", () => expect(all[1].nights[1]).toMatchObject({ at: 1300, guessed: false }));
+  it("shows every day, leap day included", () => expect(all[1].months.map(m => m.days.length)).toEqual([31, 31, 29]));
+  it("counts recorded nights in the summary", () => expect(summary([["2023-12-31", 1400], ["2024-01-01", 1300]], 1390)).toMatchObject({ late: 1, worst: { name: "December" }, latest: ["2023-12-31", 1400] }));
 });
 
 describe("hindi", () => {
