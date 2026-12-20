@@ -72,6 +72,9 @@ Then:
 4. In the pull request, say what changed, why, and how you checked it. Add a screenshot for changes to the page.
 5. Check that no `.env` file, key or alert code is in your commits.
 
+## Contributions
+[VaibhavRajDwivedi](https://github.com/VaibhavRajDwivedi) contributed in deployment on AWS part
+
 ## Licence
 
 Agli Train is licensed under [GPL-3.0](LICENSE). By contributing, you agree that your work is shared under the same licence. If you add data, fonts or code from elsewhere, check that its licence allows this and add it to the credits in the README.
