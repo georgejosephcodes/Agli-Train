@@ -44,6 +44,13 @@ main:focus, section:focus, footer:focus, h1:focus { outline: none; }
 .tip b { font-weight: 600; }
 .tip i, .key i { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 3px; }
 
+.marks { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+/* A label above its trains. The stem ends on them. */
+.mark { position: relative; display: grid; width: max-content; padding: 7px 13px 8px; transform: translate(-50%, calc(-100% - var(--stem, 30px))); color: var(--on-sign); border-radius: 9px; font-size: 15px; line-height: 1.2; }
+.mark b { font-size: 18px; font-weight: 650; }
+.mark::after { content: ""; position: absolute; top: 100%; left: 50%; width: 2px; height: var(--stem, 30px); margin-left: -1px; background: inherit; }
+.mark.yours { --stem: 96px; } /* stands above its neighbours */
+
 /* ---------- header */
 .jump { position: absolute; left: 16px; top: -80px; z-index: 6; padding: 12px 16px; color: var(--on-sign); background: var(--sign); border-radius: 8px; }
 .jump:focus { top: 16px; }
@@ -83,6 +90,10 @@ summary { min-height: 34px; font-weight: 500; cursor: pointer; }
 .alarm { overflow: hidden; background: var(--bg); }
 .problem { max-width: 680px; margin: 16px var(--page-x); padding: 14px 18px; background: #3b1513; border: 1px solid var(--critical); border-radius: 10px; font-weight: 500; }
 .key { display: flex; flex-wrap: wrap; gap: 4px 20px; margin: 0; font-size: 15px; color: var(--ink-2); }
+.key p { flex-basis: 100%; margin: 0 0 4px; color: var(--ink); }
+.key.full b { font-weight: 600; color: var(--ink); }
+.view .key { flex-flow: column; max-width: 340px; }
+.view .key p { flex-basis: auto; }
 
 /* ---------- front page: the yard on top, the question and the ticket on the platform below */
 .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 460px); align-items: end; gap: 32px clamp(32px, 6vw, 112px); min-height: calc(100svh - 73px); padding: 44svh var(--page-x) 40px; background: linear-gradient(transparent 38%, rgb(10 14 19 / .86) 66%, var(--bg) 92%); }
@@ -233,6 +244,11 @@ footer b { display: block; font-size: 19px; font-weight: 500; color: var(--ink);
 }
 @media (max-width: 1199px) { .brand span { display: none; } }
 @media (max-width: 899px) {
+  .mark { --stem: 14px; padding: 4px 8px; }
+  .mark.yours { --stem: 46px; }
+  .mark b { font-size: 14px; }
+  .mark span { display: none; }
+  .view .key { max-width: none; }
   body { font-size: 16px; }
   header { gap: 8px; min-height: 64px; }
   header .quiet { padding: 6px 12px; font-size: 15px; line-height: 1.15; }
@@ -251,8 +267,8 @@ footer b { display: block; font-size: 19px; font-weight: 500; color: var(--ink);
   #how article { align-items: flex-end; min-height: calc(100svh - 64px); padding: 0 var(--page-x) 24px; background: linear-gradient(transparent 46%, rgb(10 14 19 / .94) 68%); }
   .words p { font-size: 17px; }
   .rail { display: none; }
-  .split { gap: 20px; padding-top: 0; background: linear-gradient(transparent 24svh, var(--bg) 44svh); }
-  .view { position: static; grid-row: 1; height: 38svh; align-items: flex-start; }
+  .split { gap: 20px; padding-top: 0; background: linear-gradient(transparent 28svh, var(--bg) 38svh); }
+  .view { position: static; grid-row: 1; height: auto; padding-top: 37svh; align-items: flex-start; }
   .board, .controls { padding: 20px; }
   .big { font-size: clamp(104px, 33vw, 170px); }
   .big.long { font-size: clamp(50px, 15vw, 92px); }

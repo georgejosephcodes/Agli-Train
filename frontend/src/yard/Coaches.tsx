@@ -20,7 +20,7 @@ interface Parked {
 const matrix = new THREE.Matrix4(), turn = new THREE.Quaternion(), place = new THREE.Vector3(), scale = new THREE.Vector3(), white = new THREE.Color("#fff"), shown = new THREE.Color();
 
 /** Every night is one coach. React hands over a plan, and the frame loop drives each coach to its place. */
-export function Coaches({ plan, still, onNight }: { plan: Plan | null; still: boolean; onNight: (night: Night | null, late: boolean) => void }) {
+export function Coaches({ plan, still, onNight }: { plan: Plan | null; still: boolean; onNight: (night: Night | null) => void }) {
   const { lead, car } = useMemo(models, []), pools = useMemo(poolMap, []);
   const all = useMemo<Parked[]>(() => Array.from({ length: TOTAL }, () => ({
     x: 0, z: -150, size: 0, up: 0, tint: new THREE.Color(PAINT.plain), hue: new THREE.Color(), to: null, delay: 0 })), []);
@@ -92,13 +92,12 @@ export function Coaches({ plan, still, onNight }: { plan: Plan | null; still: bo
       if (i === hover.current) return;
       hover.current = i;
       busy.current = true;
-      const to = all[i]?.to;
-      onNight(to?.night ?? null, to?.kind === "late");
+      onNight(all[i]?.to?.night ?? null);
     },
     onPointerOut: () => {
       hover.current = -1;
       busy.current = true;
-      onNight(null, false);
+      onNight(null);
     },
   });
   const most = [TOTAL, 40];

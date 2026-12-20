@@ -1,9 +1,10 @@
-import { MeshReflectorMaterial } from "@react-three/drei";
+import { Html, MeshReflectorMaterial } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import * as THREE from "three";
-import type { Plan } from "../lib/yard";
-import type { Signal } from "../lib/yard";
+import { useText } from "../lib/i18n";
+import type { Bin } from "../lib/time";
+import { GAP, type Plan, type Signal } from "../lib/yard";
 import { useTime } from "./useTime";
 import { facade, glowMap, picture, speckle } from "./models";
 
@@ -103,12 +104,39 @@ export function Tracks({ plan }: { plan: Plan }) {
   );
 }
 
-function Person({ coat, bag, ...rest }: { coat: string; bag?: string; position?: [number, number, number]; rotation?: [number, number, number] }) {
+const LEG = 0.27, HIP = 0.31, SHOULDER = 0.555;
+
+/** A small traveller. `pace` (0 to 1) swings the arms and legs while walking. */
+function Person({ coat, bag, pace, ...rest }: {
+  coat: string; bag?: string; pace?: React.RefObject<number>; position?: [number, number, number]; rotation?: [number, number, number];
+}) {
+  const limbs = useRef<(THREE.Group | null)[]>([]), time = useTime();
+  useFrame(() => {
+    if (!pace) return;
+    const swing = Math.sin(time.current * 7) * 0.55 * pace.current;
+    limbs.current.forEach((limb, i) => { if (limb) limb.rotation.x = i % 3 ? -swing : swing; }); // opposite arm and leg go together
+  });
+  const trousers = "#20262e", skin = "#8a5a3c";
   return (
     <group {...rest}>
-      <mesh position-y={0.3} castShadow><capsuleGeometry args={[0.095, 0.3, 4, 10]} /><meshStandardMaterial color={coat} roughness={0.9} /></mesh>
-      <mesh position-y={0.64} castShadow><sphereGeometry args={[0.075, 14, 12]} /><meshStandardMaterial color="#7a4f36" roughness={0.8} /></mesh>
-      {bag && <mesh position={[0.2, 0.14, 0]} castShadow><boxGeometry args={[0.1, 0.24, 0.18]} /><meshStandardMaterial color={bag} roughness={0.6} /></mesh>}
+      {[-1, 1].map((side, i) => (
+        <group key={side} ref={g => { limbs.current[i] = g; }} position={[side * 0.05, HIP, 0]}>
+          <mesh position-y={-LEG / 2} castShadow><cylinderGeometry args={[0.044, 0.032, LEG, 10]} /><meshStandardMaterial color={trousers} roughness={0.9} /></mesh>
+          <mesh position={[0, -LEG - 0.015, 0.025]} castShadow><boxGeometry args={[0.06, 0.04, 0.13]} /><meshStandardMaterial color="#0d0f12" roughness={0.6} /></mesh>
+        </group>
+      ))}
+      <mesh position-y={0.42} scale={[1, 1, 0.72]} castShadow><cylinderGeometry args={[0.1, 0.085, 0.27, 14]} /><meshStandardMaterial color={coat} roughness={0.85} /></mesh>
+      <mesh position-y={SHOULDER} scale={[1, 0.45, 0.72]} castShadow><sphereGeometry args={[0.1, 14, 10]} /><meshStandardMaterial color={coat} roughness={0.85} /></mesh>
+      {[-1, 1].map((side, i) => (
+        <group key={side} ref={g => { limbs.current[i + 2] = g; }} position={[side * 0.122, SHOULDER - 0.01, 0]}>
+          <mesh position-y={-0.11} castShadow><cylinderGeometry args={[0.034, 0.026, 0.23, 8]} /><meshStandardMaterial color={coat} roughness={0.85} /></mesh>
+          <mesh position-y={-0.24}><sphereGeometry args={[0.028, 8, 8]} /><meshStandardMaterial color={skin} /></mesh>
+        </group>
+      ))}
+      <mesh position-y={0.61}><cylinderGeometry args={[0.03, 0.035, 0.06, 8]} /><meshStandardMaterial color={skin} /></mesh>
+      <mesh position-y={0.69} castShadow><sphereGeometry args={[0.07, 16, 12]} /><meshStandardMaterial color={skin} roughness={0.75} /></mesh>
+      <mesh position={[0, 0.705, -0.012]}><sphereGeometry args={[0.074, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#15110e" roughness={0.95} /></mesh>
+      {bag && <mesh position={[0.2, 0.15, 0]} castShadow><boxGeometry args={[0.09, 0.24, 0.18]} /><meshStandardMaterial color={bag} roughness={0.6} /></mesh>}
     </group>
   );
 }
@@ -121,11 +149,12 @@ export function Concourse({ plan, hub, second, signal, calm, quality }: { plan: 
     g.strokeStyle = "#414a52"; g.lineWidth = 3; g.strokeRect(0, 0, w / 2, w / 2); g.strokeRect(w / 2, w / 2, w / 2, w / 2); g.strokeRect(0, 0, w, w);
   }, [28, 4]), []);
   const glow = useMemo(glowMap, []);
-  const walker = useRef<THREE.Group>(null), lens = useRef<THREE.MeshBasicMaterial>(null), halo = useRef<THREE.SpriteMaterial>(null), time = useTime();
+  const walker = useRef<THREE.Group>(null), pace = useRef(0), lens = useRef<THREE.MeshBasicMaterial>(null), halo = useRef<THREE.SpriteMaterial>(null), time = useTime();
   useFrame(() => {
     const t = calm ? 0.8 : (time.current * 0.055) % 1, from = -width / 2 + 2, w = walker.current!;
     const along = Math.min(1, t / 0.8); // walks, then waits at the train
-    w.position.set(from + (gap - 0.5 - from) * along, 0.42 + (along < 1 && !calm ? Math.abs(Math.sin(time.current * 7)) * 0.035 : 0), 3.1);
+    w.position.set(from + (gap - 0.5 - from) * along, 0.42 + (along < 1 && !calm ? Math.abs(Math.sin(time.current * 7)) * 0.015 : 0), 3.1);
+    pace.current = along < 1 && !calm ? 1 : 0;
     w.rotation.y = along < 1 ? Math.PI / 2 : Math.PI;
     w.scale.setScalar(Math.min(1, t * 30, (1 - t) * 30));
   });
@@ -141,7 +170,7 @@ export function Concourse({ plan, hub, second, signal, calm, quality }: { plan: 
           <MeshReflectorMaterial map={tiles} resolution={768} mixBlur={1} mixStrength={2.2} blur={[260, 90]} mirror={0.55} roughness={0.85} metalness={0.2} /></mesh>
       )}
       <mesh position={[0, 0.415, 2]} receiveShadow><boxGeometry args={[wide, 0.015, 0.24]} /><meshStandardMaterial color="#ffc91a" roughness={0.8} /></mesh>
-      <group ref={walker}><Person coat="#ffcf1a" bag="#10161c" /></group>
+      <group ref={walker}><Person coat="#ffcf1a" bag="#39434d" pace={pace} /></group>
       {([[-0.32, "#2f4a63"], [-0.24, "#7b3b34"], [0.16, "#3b5a4a"], [0.21, "#2b3138"], [0.33, "#8a7a5c"], [0.4, "#394b6b"]] as const).map(([x, coat], i) => (
         <Person key={x} coat={coat} bag={i % 2 ? "#4b5963" : undefined} position={[x * wide, 0.42, 3.4 + (i * 1.7) % 3]} rotation={[0, i * 1.9, 0]} />
       ))}
@@ -175,6 +204,21 @@ export function Concourse({ plan, hub, second, signal, calm, quality }: { plan: 
   );
 }
 const GAP_HALF = 1.15;
+
+/** Says in words, on the trains themselves, what each colour means. */
+export function Labels({ plan, bins, second, sorted, close, portal }: { plan: Plan; bins: Bin[]; second: string; sorted: boolean; close: boolean; portal: React.RefObject<HTMLDivElement | null> }) {
+  const { t } = useText(), count = (late: boolean) => bins.reduce((sum, b) => sum + (b.late === late ? b.nights.length : 0), 0);
+  const all = [
+    { kind: "made", x: plan.gap - GAP * (close ? 1.5 : 3.4), y: 1.5, text: `${count(false)} nights in time`, more: `You catch ${second}`, show: sorted && count(false) > 0 },
+    { kind: "yours", x: plan.gap, y: 1.5, text: second, more: "Your next train", show: true },
+    { kind: "late", x: plan.gap + GAP * (close ? 2.4 : 3.4), y: 1.5, text: `${count(true)} nights too late`, more: `You miss ${second}`, show: sorted && count(true) > 0 },
+  ];
+  return all.filter(l => l.show).map(l => (
+    <Html key={l.kind} position={[l.x, l.y, -0.6]} portal={portal as React.RefObject<HTMLElement>} zIndexRange={[1, 0]}>
+      <div className={`mark ${l.kind}`}><b>{t(l.text)}</b><span>{t(l.more)}</span></div>
+    </Html>
+  ));
+}
 
 /** A footbridge and the far side of the yard, mostly lost in the fog. */
 export function Surroundings({ plan }: { plan: Plan }) {

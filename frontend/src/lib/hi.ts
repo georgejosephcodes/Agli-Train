@@ -3,6 +3,10 @@
 export const HI: Record<string, string> = {
   "Agli Train, start again": "अगली ट्रेन, फिर से शुरू करें", "Five digits": "पाँच अंक", "Finding your trip…": "आपकी यात्रा ढूँढी जा रही है…", "Copy this link:": "यह लिंक कॉपी करें:",
   "{1} in time": "{1} समय पर", "{1} too late": "{1} देर से", "Change time": "बदलने का समय",
+  "In time": "समय पर", "You catch your next train": "आपको अगली ट्रेन मिल जाती है", "You miss it": "ट्रेन छूट जाती है", "The one you want to catch": "जिसे आप पकड़ना चाहते हैं",
+  "Above: 178 real winter nights of 12003 into New Delhi.": "ऊपर: नई दिल्ली आने वाली 12003 की सर्दियों की 178 असली रातें।", "One coach is one night, parked at the time it came in.": "एक डिब्बा यानी एक रात, जो ट्रेन के पहुँचने के समय पर खड़ा है।",
+  "One coach is one past winter night, parked at the time it came in.": "एक डिब्बा यानी पिछली सर्दी की एक रात, जो ट्रेन के पहुँचने के समय पर खड़ा है।",
+  "{1} nights in time": "{1} रातें समय पर", "{1} nights too late": "{1} रातें देर से", "You catch {1}": "{1} मिल जाती है", "You miss {1}": "{1} छूट जाती है", "In time for {1}": "{1} के लिए समय पर", "Too late for {1}": "{1} के लिए बहुत देर",
   "A past winter night": "पिछली सर्दी की एक रात", "Came in at {1}": "{1} पर पहुँची", "Built for AWS": "AWS के लिए बना",
   "Point at a coach to see its night.": "किसी डिब्बे पर जाएँ और उसकी रात देखें।", "The fog thickens as your chance falls.": "संभावना घटने पर कोहरा घना होता जाता है।", "Where {1} is": "{1} कहाँ है",
   "Will you catch your next train?": "क्या आप अपनी अगली ट्रेन पकड़ पाएँगे?",

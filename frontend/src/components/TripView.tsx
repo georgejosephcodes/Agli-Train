@@ -74,7 +74,7 @@ function Watching({ trip, stale, refresh, stop, onYard }: { trip: Trip; stale: b
             <small>{t(trip.platforms.every(Boolean) ? `Usually platform ${trip.platforms[0]} to platform ${trip.platforms[1]}. Check the station boards.` : "Check the station boards for platforms.")}</small>
           </div>
         </div>
-        <div className="view"><Key /></div>
+        <div className="view"><Key title="One coach is one past winter night, parked at the time it came in." /></div>
       </section>
       <div className="sheet below solid">
         <section className="panel">

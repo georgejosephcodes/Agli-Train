@@ -2,14 +2,16 @@ import { animate, useReducedMotion } from "motion/react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useText } from "../lib/i18n";
 
-/** Legend for the yard. */
-export function Key({ first = "Enough time to change", yours = true }: { first?: string; yours?: boolean }) {
+/** Legend. With `yours` it belongs to the 3D yard and explains each colour in full. */
+export function Key({ title, yours = true }: { title?: string; yours?: boolean }) {
   const { t } = useText();
   return (
-    <p className="key">
-      <span><i className="made" />{t(first)}</span><span><i className="late" />{t("Too late")}</span>
-      {yours && <span><i className="yours" />{t("Your next train")}</span>}
-    </p>
+    <div className={`key${yours ? " full" : ""}`}>
+      {title && <p>{t(title)}</p>}
+      <span><i className="made" />{yours ? <><b>{t("In time")}</b> {t("You catch your next train")}</> : t("Enough time to change")}</span>
+      <span><i className="late" />{yours ? <><b>{t("Too late")}</b> {t("You miss it")}</> : t("Too late")}</span>
+      {yours && <span><i className="yours" /><b>{t("Your next train")}</b> {t("The one you want to catch")}</span>}
+    </div>
   );
 }
 

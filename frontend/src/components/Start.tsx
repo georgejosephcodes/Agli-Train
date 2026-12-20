@@ -37,7 +37,7 @@ export function Start({ trains, setTrains, busy, check, sample, story, onStep }:
         <div className="pitch">
           <h1>{t("Will you catch your next train?")}</h1>
           <p className="lead"><strong>{t("For anyone changing trains in India this winter.")}</strong> {t("Enter two trains and see how often past winter nights would have let you make the change.")}</p>
-          <Key first="Each coach is one real winter night" />
+          <Key title="Above: 178 real winter nights of 12003 into New Delhi. One coach is one night, parked at the time it came in." />
         </div>
         <div className="ticket solid">
           <div className="pair">

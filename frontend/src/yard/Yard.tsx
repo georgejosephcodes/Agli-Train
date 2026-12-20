@@ -9,7 +9,7 @@ import { useText } from "../lib/i18n";
 import { clock, day, type Night } from "../lib/time";
 import { plan as makePlan, type Plan, type Step, type YardState } from "../lib/yard";
 import { Coaches } from "./Coaches";
-import { Concourse, Surroundings, Tracks } from "./Station";
+import { Concourse, Labels, Surroundings, Tracks } from "./Station";
 import { useTime } from "./useTime";
 
 const AIR = "#0a0e13", THICK = new THREE.Color("#1b2733"), CLEAR = new THREE.Color(AIR); // AIR is --bg in styles.css
@@ -132,7 +132,7 @@ export default function Yard({ state, step, story, start, awake }: {
   const calm = useReducedMotion() ?? false, { t } = useText();
   const [quality, setQuality] = useState(forced >= 0 ? forced : innerWidth < 900 ? 1 : 2);
   const [night, setNight] = useState<{ night: Night; late: boolean } | null>(null);
-  const tip = useRef<HTMLDivElement>(null);
+  const tip = useRef<HTMLDivElement>(null), marks = useRef<HTMLDivElement>(null);
   // The last yard stays while new numbers load. No bins means no honest answer: then the sidings are empty.
   const kept = useRef<YardState | null>(null);
   if (state?.bins.length) kept.current = state;
@@ -170,7 +170,8 @@ export default function Yard({ state, step, story, start, awake }: {
         <Surroundings plan={ground} />
         <Tracks plan={ground} />
         <Concourse plan={ground} hub={kept.current!.hub} second={kept.current!.second} signal={state?.signal ?? "none"} calm={calm} quality={quality} />
-        <Coaches plan={shown} still={calm} onNight={(n, late) => setNight(n && { night: n, late })} />
+        <Coaches plan={shown} still={calm} onNight={n => setNight(n && { night: n, late: !!kept.current?.bins.find(b => b.nights.includes(n))?.late })} />
+        {!!state?.bins.length && !state.gone && <Labels plan={ground} bins={state.bins} second={state.second} sorted={!start || step === 0 || step > 2} close={start && step === 4} portal={marks} />}
         <Fog risk={state?.risk ?? 0.5} calm={calm} />
         {post && (
           <EffectComposer multisampling={0}>
@@ -181,10 +182,12 @@ export default function Yard({ state, step, story, start, awake }: {
           </EffectComposer>
         )}
       </Canvas>
+      <div ref={marks} className="marks" aria-hidden="true" />
       <div ref={tip} className="tip" hidden={!night} aria-hidden="true">
         {night && <>
           <b>{night.night.date ? t(day(night.night.date)) : t("A past winter night")}</b>
-          <span><i className={night.late ? "late" : "made"} />{t(`Came in at ${clock(night.night.at)}`)}</span>
+          <span>{t(`Came in at ${clock(night.night.at)}`)}</span>
+          <span><i className={night.late ? "late" : "made"} />{t(`${night.late ? "Too late" : "In time"} for ${kept.current?.second}`)}</span>
         </>}
       </div>
     </>

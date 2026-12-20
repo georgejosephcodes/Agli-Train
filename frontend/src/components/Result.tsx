@@ -113,7 +113,7 @@ export function Result({ odds: p, busy, onHub, onYard, onProblem, onTrip }: {
               : `Timetable as of ${day(p.asOf)}. Check that both trains run on your date.`)}</p>
           </div>
         </div>
-        <div className="view"><Key /><p className="hint">{t("Point at a coach to see its night. The fog thickens as your chance falls.")}</p></div>
+        <div className="view"><Key title="One coach is one past winter night, parked at the time it came in." /><p className="hint">{t("Point at a coach to see its night. The fog thickens as your chance falls.")}</p></div>
       </section>
       <div className="sheet solid">
         <NightWall odds={p} cutoff={p.second.depart - minutes} />
